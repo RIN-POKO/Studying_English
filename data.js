@@ -2,6 +2,182 @@
 // 新しい表現を追加する場合は、配列の先頭（最新順）にオブジェクトを追加してください。
 window.ENGLISH_ENTRIES = [
   {
+    id: "2026-12-01-11",
+    date: "2026-12-01",
+    category: "Grammar",
+    whatISaid: "Stress makes me annoying and sometimes makes me motivated.",
+    correction: "Stress makes me annoyed, though sometimes it makes me motivated.",
+    japanese: "ストレスは私をイライラさせますが、ときにはやる気を出させてくれることもあります。",
+    explanation:
+      "「-ing」形の形容詞（annoying）は「（他人を）イライラさせる」、過去分詞の「-ed」形（annoyed）は「（自分が）イライラしている」を表します。「Stress makes me annoying」だと「自分が周囲をイライラさせる人になる」という意味になってしまうため、自分の感情には「annoyed」を使います。",
+    examples: [
+      "Long delays on the train really make me annoyed.",
+      "That loud noise outside is so annoying."
+    ],
+    tags: ["grammar", "participle", "emotion"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-10",
+    date: "2026-12-01",
+    category: "Grammar",
+    whatISaid: "I think I don't talk my sleep and sleepwalk.",
+    correction: "I don't think I talk in my sleep or sleepwalk.",
+    japanese: "寝言を言ったり夢遊病になったりすることはないと思います。",
+    explanation:
+      "「〜しないと思う」と言うときは「I think I don't 〜」より否定を前に出して「I don't think I 〜」にするのが自然です。また、「寝言を言う」は前置詞「in」を入れて「talk in one's sleep」と言い、否定文で「AもBもしない」とつなぐときは「and」ではなく「or」を使います。",
+    examples: [
+      "I don't think I talk in my sleep, as far as I know.",
+      "I don't drink coffee or energy drinks after 3 p.m."
+    ],
+    tags: ["grammar", "negation", "sleep"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-09",
+    date: "2026-12-01",
+    category: "Grammar",
+    whatISaid: "What does it mean, sleepwalk?",
+    correction: "What does \"sleepwalk\" mean?",
+    japanese: "「sleepwalk」はどういう意味ですか？",
+    explanation:
+      "単語の意味を尋ねるときは「What does it mean, 〜?」ではなく、知りたい語を主語の位置に置いて「What does 〜 mean?」とします。レッスン中に知らない単語が出てきたとき、とっさに使える便利な構文です。",
+    examples: [
+      "Excuse me, what does \"sleepwalk\" mean?",
+      "What does this phrase mean in English?"
+    ],
+    tags: ["grammar", "word-order", "conversation"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-08",
+    date: "2026-12-01",
+    category: "Grammar",
+    whatISaid: "Could you say again, please?",
+    correction: "Could you say that again, please?",
+    japanese: "もう一度言っていただけますか？",
+    explanation:
+      "動詞「say」は目的語を必要とする他動詞なので、「say again」ではなく「that」を入れて「Could you say that again, please?」と言います。同じ意味の「Could you repeat that, please?」もオンライン英会話でよく使う定番表現です。",
+    examples: [
+      "Sorry, I didn't catch that. Could you say that again, please?",
+      "Could you repeat the question, please?"
+    ],
+    tags: ["grammar", "conversation", "polite"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-07",
+    date: "2026-12-01",
+    category: "Grammar",
+    whatISaid: "If I can't sleep, I'll go out and walking around my house.",
+    correction: "If I can't sleep, I'll go out and walk around my neighborhood.",
+    japanese: "眠れないときは、外に出て近所を歩きます。",
+    explanation:
+      "等位接続詞「and」でつなぐ動詞は同じ形にそろえる必要があります。「go out」が原形なので、後ろも「walking」ではなく原形の「walk」にします。また、家の周辺を散歩するニュアンスなら「around my house」より「around my neighborhood」の方が自然です。",
+    examples: [
+      "When I need fresh air, I go out and walk around my neighborhood.",
+      "On weekends, I like to sit in a cafe and read a book."
+    ],
+    tags: ["grammar", "parallelism", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-06",
+    date: "2026-12-01",
+    category: "Naturalness",
+    whatISaid: "Most of the workers have long work time, so it's overtime.",
+    correction: "Most workers work long hours and often work overtime.",
+    japanese: "ほとんどの労働者は長時間働いており、残業も多いです。",
+    explanation:
+      "「長時間労働をする」は「have long work time」ではなく「work long hours」が定番の言い回しです。「残業する」も「it's overtime」ではなく動詞を使って「work overtime」と表現します。また、特定の集団ではなく一般の労働者を指すため「Most workers」とします。",
+    examples: [
+      "Many people in Japan work long hours during the busy season.",
+      "I had to work overtime every day this week to meet the deadline."
+    ],
+    tags: ["naturalness", "collocation", "work"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-05",
+    date: "2026-12-01",
+    category: "Preposition",
+    whatISaid: "I tend to take long sleep in the weekend.",
+    correction: "I tend to sleep in on the weekend.",
+    japanese: "週末は遅くまで寝る傾向があります。",
+    explanation:
+      "「週末に」と言うときは前置詞「in」ではなく「on」（イギリス英語では「at」）を使い、「on the weekend」または「on weekends」と表現します。また、「休日にゆっくり長く寝る・朝寝坊する」は句動詞「sleep in」や「sleep longer」を使うと自然です。",
+    examples: [
+      "I love sleeping in on weekends when I don't have to work.",
+      "We usually sleep longer on the weekend to catch up on rest."
+    ],
+    tags: ["preposition", "phrasal-verb", "sleep"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-04",
+    date: "2026-12-01",
+    category: "Vocabulary",
+    whatISaid: "I drink caffeine-less drink before sleeping.",
+    correction: "I drink caffeine-free drinks before bed.",
+    japanese: "寝る前はカフェインレスの飲み物を飲みます。",
+    explanation:
+      "「カフェインレス（caffeine-less）」は和製英語で、英語では「caffeine-free」と言います。コーヒーや紅茶の場合は「decaf（デカフェ）」もよく使われます。また、「寝る前に」は「before sleeping」より「before bed」や「before going to bed」が自然です。",
+    examples: [
+      "I prefer caffeine-free herbal tea in the evening.",
+      "Could I have a decaf latte, please?"
+    ],
+    tags: ["vocabulary", "wasei-eigo", "sleep"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-03",
+    date: "2026-12-01",
+    category: "Vocabulary",
+    whatISaid: "For good sleeping, I use eye mask when I sleep.",
+    correction: "To sleep well, I wear an eye mask when I go to bed.",
+    japanese: "よく眠るために、寝るときはアイマスクをつけています。",
+    explanation:
+      "アイマスクや眼鏡など身につけるものには、動詞「use」より「wear」を使うのが自然です。「eye mask」は可算名詞なので冠詞「an」も必要です。また、「よく眠るために」は「For good sleeping」より「To sleep well」や「For a good night's sleep」と言います。",
+    examples: [
+      "I always wear an eye mask on long flights.",
+      "Keeping the room dark helps you get a good night's sleep."
+    ],
+    tags: ["vocabulary", "article", "sleep"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-02",
+    date: "2026-12-01",
+    category: "Idioms",
+    whatISaid: "(Are you a night owl or an early bird?) I'm not annoyed by birds.",
+    correction: "I'm more of a night owl, not an early bird.",
+    japanese: "朝型というより、どちらかというと夜型です。",
+    explanation:
+      "「night owl（夜のフクロウ）」は「夜型の人」、「early bird（早起きの鳥）」は「朝型の人」を指す定番イディオムです。文字通りの「鳥」ではなく、生活リズムを尋ねる表現としてよく使われます。",
+    examples: [
+      "I'm definitely a night owl; I usually go to bed around midnight.",
+      "My sister is an early bird and wakes up at 5:30 every morning."
+    ],
+    tags: ["idioms", "sleep", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-01-01",
+    date: "2026-12-01",
+    category: "Naturalness",
+    whatISaid: "Usually, I take seven hours to sleep.",
+    correction: "Usually, I get seven hours of sleep.",
+    japanese: "普段は7時間寝ています。",
+    explanation:
+      "「〜時間寝る（睡眠をとる）」と言うとき、「take 7 hours to sleep」とすると「寝つくのに7時間かかる」という意味になってしまいます。英語では「get 7 hours of sleep」または「sleep for 7 hours」と表現するのが自然です。",
+    examples: [
+      "I try to get at least seven hours of sleep every night.",
+      "I slept for fourteen hours last weekend because of jet lag."
+    ],
+    tags: ["naturalness", "collocation", "sleep"],
+    mastered: false
+  },
+  {
     id: "2026-11-27-10",
     date: "2026-11-27",
     category: "Vocabulary",
