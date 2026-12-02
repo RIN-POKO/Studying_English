@@ -2,6 +2,166 @@
 // 新しい表現を追加する場合は、配列の先頭（最新順）にオブジェクトを追加してください。
 window.ENGLISH_ENTRIES = [
   {
+    id: "2026-12-02-10",
+    date: "2026-12-02",
+    category: "Grammar",
+    whatISaid: "Because Japan is so safe, so we can stay comfortable without harm.",
+    correction: "Because Japan is so safe, we can live comfortably without worrying about danger.",
+    japanese: "日本はとても安全なので、危険を心配せずに快適に暮らすことができます。",
+    explanation:
+      "接続詞「because」と「so」は1つの文で同時に使えません。どちらか一方だけを使います。また、「快適に暮らす」は「stay comfortable」より動詞「live」と副詞「comfortably」を使って「live comfortably」と表現すると自然です。",
+    examples: [
+      "Because the city is very safe, you can walk around at night without worrying.",
+      "Japan is very safe, so people can live comfortably."
+    ],
+    tags: ["grammar", "conjunction", "living"],
+    mastered: false
+  },
+  {
+    id: "2026-12-02-09",
+    date: "2026-12-02",
+    category: "Grammar",
+    whatISaid: "Recently, I eat out rather than cooking by myself.",
+    correction: "Recently, I've been eating out rather than cooking for myself.",
+    japanese: "最近は自炊するよりも外食することが多いです。",
+    explanation:
+      "「rather than」の前後では動詞の形をそろえるのが基本です。「Recently（最近ずっと）」と合わせて現在完了進行形「I've been eating out」にすると、後ろの「cooking」とも形がそろい自然です。また、「自炊する」は「cook by myself（1人で）」より「cook for myself（自分のために）」や「cook at home」がよく使われます。",
+    examples: [
+      "Recently, I've been walking to the station rather than taking the bus.",
+      "I prefer to eat out rather than cook for myself on busy weekdays."
+    ],
+    tags: ["grammar", "parallelism", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-02-08",
+    date: "2026-12-02",
+    category: "Grammar",
+    whatISaid: "I usually call to my family, so I'm not lonely.",
+    correction: "I usually call my family, so I don't feel lonely.",
+    japanese: "普段は家族に電話するので、寂しくありません。",
+    explanation:
+      "「〜に電話する」という意味の「call」は他動詞なので、前置詞「to」は入れずに「call my family」と直接目的語を続けます。前置詞を使うのは「talk to my family」や「give a call to my family」のときです。",
+    examples: [
+      "I call my parents every Sunday evening.",
+      "Feel free to call me whenever you need help."
+    ],
+    tags: ["grammar", "transitive-verb", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-02-07",
+    date: "2026-12-02",
+    category: "Grammar",
+    whatISaid: "I go back home 3rd or 4th time a year.",
+    correction: "I go back home three or four times a year.",
+    japanese: "年に3〜4回は実家に帰ります。",
+    explanation:
+      "回数を表すときは序数（3rd / 4th：3番目・4番目）ではなく基数（three / four）と複数形の「times」を使い、「three or four times a year」と言います。なお、「1回」は「once」、「2回」は「twice」が一般的です。",
+    examples: [
+      "I visit my hometown three or four times a year.",
+      "We go out for dinner together twice a month."
+    ],
+    tags: ["grammar", "frequency", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-02-06",
+    date: "2026-12-02",
+    category: "Grammar",
+    whatISaid: "It takes one half, 30 minutes by a rapid train.",
+    correction: "It takes an hour and a half by bullet train.",
+    japanese: "新幹線で1時間半かかります。",
+    explanation:
+      "「1時間半」は「an hour and a half」または「one and a half hours」と言います。また、交通手段を表す「by + 乗り物」の後ろには冠詞「a」を付けず「by bullet train（新幹線で）」「by express train（急行で）」のように無冠詞で使います。",
+    examples: [
+      "It takes about an hour and a half from Tokyo to Nagoya by bullet train.",
+      "The meeting lasted one and a half hours."
+    ],
+    tags: ["grammar", "article", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-02-05",
+    date: "2026-12-02",
+    category: "Naturalness",
+    whatISaid: "I have to change my house next year.",
+    correction: "I have to move to a new place next year.",
+    japanese: "来年、新しい家に引っ越さなければなりません。",
+    explanation:
+      "「引っ越す」と言うときに「change my house」と直訳するのは不自然です。英語ではシンプルに「move」または「move to a new place（apartment）」と表現します。",
+    examples: [
+      "I'm planning to move to a bigger apartment next spring.",
+      "We had to move because of my job transfer."
+    ],
+    tags: ["naturalness", "verb", "living"],
+    mastered: false
+  },
+  {
+    id: "2026-12-02-04",
+    date: "2026-12-02",
+    category: "Vocabulary",
+    whatISaid: "I can live here at cheap cost.",
+    correction: "I can live here at a low cost.",
+    japanese: "ここでは低い費用で暮らすことができます。",
+    explanation:
+      "「cost（費用）」や「price（価格）」と組み合わせる形容詞は「cheap」ではなく「low（低い）」や「high（高い）」を使うのが自然です。「cheap」を使いたい場合は「Rent is cheap here.」のように品物や家賃そのものを主語にします。",
+    examples: [
+      "Living in a company dormitory lets me stay in Tokyo at a low cost.",
+      "The rent is surprisingly cheap for this neighborhood."
+    ],
+    tags: ["vocabulary", "collocation", "living"],
+    mastered: false
+  },
+  {
+    id: "2026-12-02-03",
+    date: "2026-12-02",
+    category: "Vocabulary",
+    whatISaid: "Tokyo has a lot of interesting and funny places such as museums and aquariums.",
+    correction: "Tokyo has a lot of interesting and fun places, such as museums and aquariums.",
+    japanese: "東京には美術館や水族館など、興味深くて楽しい場所がたくさんあります。",
+    explanation:
+      "「funny」は「笑える・おかしい」という意味で、「楽しい」と言いたいときは「fun」を使います。美術館やイベントなどの「楽しい場所」を表すときは「fun places」が適切です。",
+    examples: [
+      "There are so many fun places to visit around Tokyo.",
+      "That comedy movie was really funny, and we had a fun time watching it."
+    ],
+    tags: ["vocabulary", "adjective", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-02-02",
+    date: "2026-12-02",
+    category: "Grammar",
+    whatISaid: "Passing the university is one of the most happiest things for me.",
+    correction: "Getting into university is one of the happiest moments of my life.",
+    japanese: "大学に合格したことは、私にとって最も幸せな瞬間のひとつです。",
+    explanation:
+      "「happiest」自体が最上級なので、前に「most」を重ねて「the most happiest」にするのは誤りです（二重最上級）。また、「大学に合格する」は「pass the university」ではなく「get into university」または「pass the university entrance exam」と言います。",
+    examples: [
+      "Getting into my first-choice university was one of the happiest days of my life.",
+      "Passing the entrance exam made all my hard work pay off."
+    ],
+    tags: ["grammar", "superlative", "education"],
+    mastered: false
+  },
+  {
+    id: "2026-12-02-01",
+    date: "2026-12-02",
+    category: "Vocabulary",
+    whatISaid: "For me, happiness is enjoying my hobbies and staying with my family and friends.",
+    correction: "For me, happiness is enjoying my hobbies and spending time with my family and friends.",
+    japanese: "私にとっての幸せは、趣味を楽しむことや家族や友達と過ごすことです。",
+    explanation:
+      "「家族や友達と過ごす」と言うときは「stay with 〜」ではなく「spend time with 〜」を使うのが自然です。「stay with 〜」は「（人の家に）泊まる・同居する」といった滞在の意味合いが強くなります。",
+    examples: [
+      "I love spending time with my family during the holidays.",
+      "Spending time with close friends always cheers me up."
+    ],
+    tags: ["vocabulary", "collocation", "daily"],
+    mastered: false
+  },
+  {
     id: "2026-12-01-11",
     date: "2026-12-01",
     category: "Grammar",
