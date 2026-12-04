@@ -2,6 +2,166 @@
 // 新しい表現を追加する場合は、配列の先頭（最新順）にオブジェクトを追加してください。
 window.ENGLISH_ENTRIES = [
   {
+    id: "2026-12-04-10",
+    date: "2026-12-04",
+    category: "Vocabulary",
+    whatISaid: "Sometimes I can ride business class thanks to my sister.",
+    correction: "Sometimes I can fly business class thanks to my sister.",
+    japanese: "姉のおかげで、たまにビジネスクラスに乗ることができます。",
+    explanation:
+      "飛行機の座席クラス（エコノミーやビジネスクラス）を利用して移動するときは、「ride」ではなく動詞「fly」を使って「fly business class」「fly economy」と表現します。「ride」は主に自転車・バス・電車などに使う動詞です。",
+    examples: [
+      "I got a free upgrade and was able to fly business class to Canada.",
+      "Most travelers fly economy on short domestic flights."
+    ],
+    tags: ["vocabulary", "collocation", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-04-09",
+    date: "2026-12-04",
+    category: "Grammar",
+    whatISaid: "Advice is that go travel to other countries.",
+    correction: "My advice would be to travel to other countries.",
+    japanese: "アドバイスは、他の国へ旅行することです。",
+    explanation:
+      "「〜することです」と補語に動作を置くときは「that + 動詞の原形（go travel）」にはできず、to不定詞を使って「My advice is to 〜」または仮定の表現で「My advice would be to 〜」とします。また、「travel」自体が動詞なので「go travel」と「go」を付ける必要はありません。",
+    examples: [
+      "My advice to my younger self would be to travel abroad more.",
+      "The best advice I can give you is to start studying early."
+    ],
+    tags: ["grammar", "infinitive", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-04-08",
+    date: "2026-12-04",
+    category: "Preposition",
+    whatISaid: "I like making people happy with making things by myself.",
+    correction: "I like making people happy by making things myself.",
+    japanese: "自分で物を作って人を喜ばせるのが好きです。",
+    explanation:
+      "「〜することによって」と手段・方法を表すときは、前置詞「with + -ing」ではなく「by + -ing」を使います。「with」は「with a knife（ナイフを使って）」のように具体的な道具や材料の名詞と組み合わせます。",
+    examples: [
+      "I make my friends happy by baking cakes for their birthdays.",
+      "She learned to crochet by watching online videos."
+    ],
+    tags: ["preposition", "gerund", "hobby"],
+    mastered: false
+  },
+  {
+    id: "2026-12-04-07",
+    date: "2026-12-04",
+    category: "Grammar",
+    whatISaid: "Now it is difficult to do with someone.",
+    correction: "Now it is difficult to do those things with someone.",
+    japanese: "今は誰かと一緒にそういうことをするのが難しいです。",
+    explanation:
+      "動詞「do」は目的語を必要とする他動詞なので、「to do with someone」のように目的語を省略できません。前に話した食事やゲームなどを受けて「do those things」や「do them」のように目的語を補います。",
+    examples: [
+      "Living alone makes it harder to do those things with other people.",
+      "I enjoy eating out, and it's even more fun to do it with friends."
+    ],
+    tags: ["grammar", "transitive-verb", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-04-06",
+    date: "2026-12-04",
+    category: "Grammar",
+    whatISaid: "I try to listen.",
+    correction: "I'll try listening to it.",
+    japanese: "聴いてみますね。",
+    explanation:
+      "これから試してみる意思を表すときは未来の「I'll」を使い、「試しに〜してみる」は「try + 動名詞（-ing）」にします（「try to 〜」は「〜しようと努力する」の意味）。また、「listen」の後ろに対象を置くときは前置詞「to」と目的語「it」が必要です。",
+    examples: [
+      "Thanks for the recommendation. I'll try listening to that song tonight.",
+      "I'll check it out when I have some free time."
+    ],
+    tags: ["grammar", "gerund", "conversation"],
+    mastered: false
+  },
+  {
+    id: "2026-12-04-05",
+    date: "2026-12-04",
+    category: "Vocabulary",
+    whatISaid: "Until now, I like tempura too.",
+    correction: "Even now, I still like tempura.",
+    japanese: "今でも天ぷらが好きです。",
+    explanation:
+      "「until now」は「今までずっと（しかし今は違う）」というニュアンスになりやすく、「今も変わらず好き」という文脈には不自然です。「今でもまだ〜」と表すときは「still」や「even now」を使います。",
+    examples: [
+      "I loved tempura as a child, and I still love it today.",
+      "Even now, my grandmother's tempura is my favorite dish."
+    ],
+    tags: ["vocabulary", "adverb", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-04-04",
+    date: "2026-12-04",
+    category: "Grammar",
+    whatISaid: "In my hometown, I order a cup of coffee. We can eat breakfast for free.",
+    correction: "In my hometown, if you order a cup of coffee, you can get breakfast for free.",
+    japanese: "地元では、コーヒーを1杯注文すると無料で朝食がついてきます。",
+    explanation:
+      "「〜すると…できる」という条件を表すときは、2つの文を並べるのではなく接続詞「if」や「when」でつなぎます。また、一般的なルールや習慣を説明するときは、主語を一般の「you」にそろえると自然です。",
+    examples: [
+      "If you order a coffee in the morning, you get toast and a boiled egg for free.",
+      "When you visit Kyoto in autumn, you can see beautiful red leaves."
+    ],
+    tags: ["grammar", "conjunction", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-04-03",
+    date: "2026-12-04",
+    category: "Grammar",
+    whatISaid: "My hometown is famous for the cafe. So when I'm a child, I used to go to a cafe.",
+    correction: "My hometown is famous for its cafes, so when I was a child, I used to go to cafes.",
+    japanese: "私の地元は喫茶店で有名なので、子どものころはよく通っていました。",
+    explanation:
+      "「famous for the cafe」だと特定の1店舗を指してしまいます。地元の喫茶店全般やカフェ文化を言うときは複数形の「its cafes」や「its cafe culture」を使います。また、「子どものころ」は過去の話なので「when I'm a child」ではなく過去形の「when I was a child」にします。",
+    examples: [
+      "Nagoya is famous for its cafes and morning breakfast culture.",
+      "When I was a child, I used to visit my grandmother every weekend."
+    ],
+    tags: ["grammar", "tense", "article"],
+    mastered: false
+  },
+  {
+    id: "2026-12-04-02",
+    date: "2026-12-04",
+    category: "Naturalness",
+    whatISaid: "Can I wait a minute?",
+    correction: "Could you wait a minute?",
+    japanese: "少し待っていただけますか？",
+    explanation:
+      "考える時間が欲しいときに「Can I wait a minute?」と言うと「私が1分待ってもいいですか？」という意味になってしまいます。相手に待ってほしいときは主語を「you」にして「Could you wait a minute?」と言うか、「Give me a second, please.」「Let me think for a moment.」と表現します。",
+    examples: [
+      "Could you wait a minute? Let me think about how to explain it.",
+      "Give me a second to gather my thoughts."
+    ],
+    tags: ["naturalness", "conversation", "polite"],
+    mastered: false
+  },
+  {
+    id: "2026-12-04-01",
+    date: "2026-12-04",
+    category: "Grammar",
+    whatISaid: "In Japan, it is both boys and girls.",
+    correction: "In Japan, it's used for both boys and girls.",
+    japanese: "日本では、男の子にも女の子にも使われる名前です。",
+    explanation:
+      "「it is both boys and girls」だと「その名前自体が男の子と女の子である」という意味になってしまいます。「男女両方に使われる」と表すときは受動態の「be used for 〜」を使います。シンプルに「It's a unisex name.」と言っても自然です。",
+    examples: [
+      "In Japan, the name Rin is used for both boys and girls.",
+      "Alex is a popular unisex name in English-speaking countries."
+    ],
+    tags: ["grammar", "passive", "conversation"],
+    mastered: false
+  },
+  {
     id: "2026-12-02-10",
     date: "2026-12-02",
     category: "Grammar",
