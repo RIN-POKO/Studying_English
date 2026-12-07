@@ -2,6 +2,166 @@
 // 新しい表現を追加する場合は、配列の先頭（最新順）にオブジェクトを追加してください。
 window.ENGLISH_ENTRIES = [
   {
+    id: "2026-12-07-10",
+    date: "2026-12-07",
+    category: "Grammar",
+    whatISaid: "For me, my grandmother and father are taking care of me.",
+    correction: "In my case, my grandparents took care of me.",
+    japanese: "私の場合、祖父母が面倒を見てくれていました。",
+    explanation:
+      "子ども時代の話をするときは現在進行形（are taking care）ではなく過去形（took care）や「used to take care」を使います。また、「祖父と祖母」は「grandmother and father」ではなく「grandparents」とまとめるとすっきり自然です。",
+    examples: [
+      "When I was little, my grandparents often took care of me after school.",
+      "In my case, both of my parents worked full-time."
+    ],
+    tags: ["grammar", "tense", "family"],
+    mastered: false
+  },
+  {
+    id: "2026-12-07-09",
+    date: "2026-12-07",
+    category: "Grammar",
+    whatISaid: "There are few kindergartens, so we cannot go my children to kindergarten if we want.",
+    correction: "There are too few kindergartens, so we can't send our children to kindergarten even if we want to.",
+    japanese: "幼稚園が少なすぎるので、通わせたくても子どもを幼稚園に行かせられません。",
+    explanation:
+      "「go」は自動詞なので「go my children」のように目的語を置けません。「子どもを幼稚園（学校）に通わせる」と言うときは他動詞「send」を使って「send our children to kindergarten」と表現します。",
+    examples: [
+      "Many working parents struggle to send their children to daycare in Tokyo.",
+      "My parents sent me to a local kindergarten near our house."
+    ],
+    tags: ["grammar", "transitive-verb", "family"],
+    mastered: false
+  },
+  {
+    id: "2026-12-07-08",
+    date: "2026-12-07",
+    category: "Preposition",
+    whatISaid: "I want to have a first kid until 30 years old.",
+    correction: "I want to have my first child by the time I'm 30.",
+    japanese: "30歳までに最初の子を持ちたいです。",
+    explanation:
+      "「〜までに」という期限を表すときは、「until（〜までずっと継続）」ではなく前置詞「by」を使います。年齢の期限は「by age 30」や「by the time I'm 30（by the time I turn 30）」と言うのが自然です。",
+    examples: [
+      "I'd like to get married by the time I turn 30.",
+      "Please submit the report by Friday, not until Friday."
+    ],
+    tags: ["preposition", "time", "family"],
+    mastered: false
+  },
+  {
+    id: "2026-12-07-07",
+    date: "2026-12-07",
+    category: "Grammar",
+    whatISaid: "If one of the kids go out, other kids are lonely.",
+    correction: "If one of the kids goes out, the other one will be lonely.",
+    japanese: "2人のうち1人が出かけると、もう1人が寂しくなってしまいます。",
+    explanation:
+      "「one of + 複数名詞」は「〜のうちの1人」という単数扱いなので動詞に「-s」を付けて「goes out」にします。また、2人のうちの「残りのもう1人」は「other kids」ではなく特定の単数を指す「the other one（the other kid）」で表します。",
+    examples: [
+      "One of my siblings lives in Seattle, and the other two live in Nagoya.",
+      "I have two sisters; one is married, and the other is a university student."
+    ],
+    tags: ["grammar", "pronoun", "family"],
+    mastered: false
+  },
+  {
+    id: "2026-12-07-06",
+    date: "2026-12-07",
+    category: "Grammar",
+    whatISaid: "If I have one children, I think he is lonely because he don't have anyone to play with.",
+    correction: "If I have one child, I think he'll be lonely because he won't have anyone to play with.",
+    japanese: "子どもが1人だけだと、遊ぶ相手がいなくて寂しいと思います。",
+    explanation:
+      "「children」は複数形なので、1人のときは単数形の「one child」にします。また、主語が三人称単数（he）なので「he don't have」ではなく「he doesn't have」、将来の仮定なら「he won't have」とします。",
+    examples: [
+      "Being an only child can sometimes feel lonely.",
+      "He doesn't have anyone to play video games with at home."
+    ],
+    tags: ["grammar", "plural", "family"],
+    mastered: false
+  },
+  {
+    id: "2026-12-07-05",
+    date: "2026-12-07",
+    category: "Vocabulary",
+    whatISaid: "Because it takes much money to go back to my hometown.",
+    correction: "Because it costs a lot of money to go back to my hometown.",
+    japanese: "実家に帰るのにお金がたくさんかかるからです。",
+    explanation:
+      "時間がかかるときは「take」を使いますが、お金がかかるときは動詞「cost」を使うのが自然です。また、「much money」は主に否定文や疑問文で使い、肯定文では「a lot of money」を使います。",
+    examples: [
+      "It costs about a hundred dollars to take the bullet train to Nagoya.",
+      "It takes two hours, and it costs a lot of money."
+    ],
+    tags: ["vocabulary", "verb", "money"],
+    mastered: false
+  },
+  {
+    id: "2026-12-07-04",
+    date: "2026-12-07",
+    category: "Naturalness",
+    whatISaid: "I'm happy with boys and girls.",
+    correction: "I'll be happy with either a boy or a girl.",
+    japanese: "男の子でも女の子でも、どちらでも嬉しいです。",
+    explanation:
+      "生まれてくる赤ちゃんが「男の子でも女の子でもどちらでも」と言うときは、複数の「boys and girls」ではなく「either A or B（AかBのどちらか）」を使い、「either a boy or a girl」と単数形で表します。これからの話なので「I'll be happy」とするとさらに自然です。",
+    examples: [
+      "We'll be happy with either a boy or a girl as long as the baby is healthy.",
+      "You can choose either coffee or tea with your meal."
+    ],
+    tags: ["naturalness", "conjunction", "family"],
+    mastered: false
+  },
+  {
+    id: "2026-12-07-03",
+    date: "2026-12-07",
+    category: "Grammar",
+    whatISaid: "Last summer, I've been to Seattle to see my sister.",
+    correction: "Last summer, I went to Seattle to see my sister.",
+    japanese: "去年の夏、妹に会うためにシアトルへ行きました。",
+    explanation:
+      "「last summer」「yesterday」など明確な過去の一時点を表す語句と一緒に、現在完了形（have been to）は使えません。過去の出来事としてシンプルに過去形「went to」を使います。",
+    examples: [
+      "Last summer, I visited my sister and her husband in Seattle.",
+      "I have been to Seattle twice, and I went there last August."
+    ],
+    tags: ["grammar", "tense", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-07-02",
+    date: "2026-12-07",
+    category: "Grammar",
+    whatISaid: "Now I don't have girlfriend now.",
+    correction: "I don't have a girlfriend right now.",
+    japanese: "今は彼女がいません。",
+    explanation:
+      "文頭と文末に「now」を2回重ねる必要はありません。「今現在」と自然に言うときは文末に「right now」を置きます。また、「girlfriend」は可算名詞なので不定冠詞「a」を忘れずに付けます。",
+    examples: [
+      "I don't have a girlfriend right now, so I'm focusing on my career.",
+      "She doesn't have a car at the moment."
+    ],
+    tags: ["grammar", "article", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-07-01",
+    date: "2026-12-07",
+    category: "Vocabulary",
+    whatISaid: "Today I eat out with my sister. She goes back to Japan.",
+    correction: "Tonight, I'm eating out with my sister. She came back to Japan.",
+    japanese: "今夜、妹と外食します。日本に帰ってきているんです。",
+    explanation:
+      "話し手（自分）が今いる場所へ誰かが戻ってくるときは「go back」ではなく「come back」を使います。また、これから決まっている夜の予定を表すときは現在形（eat out）ではなく現在進行形（I'm eating out）や「be going to」が自然です。",
+    examples: [
+      "My sister came back to Japan from Seattle for a short visit.",
+      "I'm meeting my friends for dinner tonight."
+    ],
+    tags: ["vocabulary", "tense", "daily"],
+    mastered: false
+  },
+  {
     id: "2026-12-04-10",
     date: "2026-12-04",
     category: "Vocabulary",
