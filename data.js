@@ -2,6 +2,166 @@
 // 新しい表現を追加する場合は、配列の先頭（最新順）にオブジェクトを追加してください。
 window.ENGLISH_ENTRIES = [
   {
+    id: "2026-12-10-10",
+    date: "2026-12-10",
+    category: "Vocabulary",
+    whatISaid: "If I go to Europe, I have to take at least one week leaves.",
+    correction: "If I go to Europe, I have to take at least a week off.",
+    japanese: "ヨーロッパに行くなら、少なくとも1週間は休みを取る必要があります。",
+    explanation:
+      "「休暇」という意味の「leave」は不可算名詞なので複数形の「leaves」にはしません（「leaves」は「木の葉」に聞こえてしまいます）。日常会話では「take a week off（1週間休みを取る）」または「take at least one week of leave」と言うのが自然です。",
+    examples: [
+      "It's hard to take a whole week off from work.",
+      "I'm planning to take three days off next month to visit Taiwan."
+    ],
+    tags: ["vocabulary", "uncountable", "work"],
+    mastered: false
+  },
+  {
+    id: "2026-12-10-09",
+    date: "2026-12-10",
+    category: "Vocabulary",
+    whatISaid: "I want to go to other countries like German, France, and Finland.",
+    correction: "I want to visit other countries like Germany, France, and Finland.",
+    japanese: "ドイツやフランス、フィンランドなど他の国々にも行ってみたいです。",
+    explanation:
+      "「German」は「ドイツの・ドイツ人・ドイツ語」を表す語で、国名は「Germany」です。他の国名（France / Finland）と並べるときは国名の「Germany」を使います。",
+    examples: [
+      "I'd love to travel around Germany and France someday.",
+      "My friend speaks German and works in Germany."
+    ],
+    tags: ["vocabulary", "country", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-10-08",
+    date: "2026-12-10",
+    category: "Grammar",
+    whatISaid: "I only have been to Spain.",
+    correction: "I have only been to Spain.",
+    japanese: "（ヨーロッパでは）スペインにしか行ったことがありません。",
+    explanation:
+      "現在完了形（have + 過去分詞）で副詞「only」を使うときは、助動詞「have」の後ろ、過去分詞「been」の前に置いて「I have only been to 〜（I've only been to 〜）」とするのが自然な語順です。",
+    examples: [
+      "In Europe, I've only been to Spain so far.",
+      "I've only tried crocheting a few times."
+    ],
+    tags: ["grammar", "word-order", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-10-07",
+    date: "2026-12-10",
+    category: "Grammar",
+    whatISaid: "Before having my siblings, I don't have anybody to play with.",
+    correction: "Before my siblings were born, I didn't have anyone to play with.",
+    japanese: "きょうだいが生まれる前は、一緒に遊ぶ相手がいませんでした。",
+    explanation:
+      "「弟や妹ができる（生まれる）前は」と言うときは「Before having my siblings」より「Before my siblings were born」の方が自然です。また、子ども時代の話なので動詞も現在形（don't have）ではなく過去形（didn't have）にします。",
+    examples: [
+      "Before my younger sister was born, I was an only child.",
+      "When I was little, I didn't have anyone to play video games with at home."
+    ],
+    tags: ["grammar", "tense", "family"],
+    mastered: false
+  },
+  {
+    id: "2026-12-10-06",
+    date: "2026-12-10",
+    category: "Naturalness",
+    whatISaid: "I've never experienced it like that.",
+    correction: "I've never experienced anything like that.",
+    japanese: "そのような経験は一度もありません。",
+    explanation:
+      "「そういうことは経験したことがない」と言うとき、「it like that」は不自然です。否定文（never）の中で「そのようなこと（何事も）」を表すときは「anything like that」を使います。特定の出来事だけを指すならシンプルに「I've never experienced that.」と言います。",
+    examples: [
+      "I've seen people sleeping on the street, but I've never experienced anything like that myself.",
+      "Have you ever experienced anything like that?"
+    ],
+    tags: ["naturalness", "pronoun", "conversation"],
+    mastered: false
+  },
+  {
+    id: "2026-12-10-05",
+    date: "2026-12-10",
+    category: "Grammar",
+    whatISaid: "I couldn't focus on my work yesterday's morning.",
+    correction: "I couldn't focus on my work yesterday morning.",
+    japanese: "昨日の朝は仕事に集中できませんでした。",
+    explanation:
+      "「昨日の朝」は所有格の「's」を付けず「yesterday morning」と言います。「tomorrow morning（明日の朝）」「yesterday afternoon（昨日の午後）」「last night（昨夜）」も同様に「's」は不要です。",
+    examples: [
+      "I had a bad hangover yesterday morning, so I couldn't concentrate.",
+      "Let's have a quick meeting tomorrow morning at 10."
+    ],
+    tags: ["grammar", "time", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-10-04",
+    date: "2026-12-10",
+    category: "Grammar",
+    whatISaid: "Last Sunday, I eat out with my siblings in Tokyo.",
+    correction: "Last Sunday, I ate out with my siblings in Tokyo.",
+    japanese: "先週の日曜日、東京できょうだいたちと外食しました。",
+    explanation:
+      "「last Sunday」や「the day before yesterday」など過去の出来事を話すときは、現在形の「eat out」ではなく不規則動詞の過去形「ate out」を使います。会話中にとっさに過去形へ切り替えられるように意識しておくと自然です。",
+    examples: [
+      "The day before yesterday, I ate out with my friends after work.",
+      "We ate out at an Italian restaurant near Tokyo Station last weekend."
+    ],
+    tags: ["grammar", "tense", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-10-03",
+    date: "2026-12-10",
+    category: "Vocabulary",
+    whatISaid: "There are a lot of attendance, so the networking speed is slow.",
+    correction: "There are a lot of attendees, so the internet speed slows down.",
+    japanese: "参加者が多いので、インターネットの速度が遅くなります。",
+    explanation:
+      "「attendance」は「出席・出席率」を表す不可算名詞なので、「参加者・出席者」という人を指すときは複数形の「attendees」や「participants」を使います。また、通信速度は「networking speed」ではなく「internet speed」または「internet connection」と言うのが自然です。",
+    examples: [
+      "There were over fifty attendees in yesterday's online meeting.",
+      "My internet speed slows down when everyone turns on their video."
+    ],
+    tags: ["vocabulary", "business", "tech"],
+    mastered: false
+  },
+  {
+    id: "2026-12-10-02",
+    date: "2026-12-10",
+    category: "Grammar",
+    whatISaid: "Everyone don't turn on camera.",
+    correction: "Nobody turns on their camera.",
+    japanese: "誰もカメラをオンにしません。",
+    explanation:
+      "「everyone」は単数扱いなので「don't」は使えません。また、「Everyone doesn't 〜」と言うと「全員が〜するわけではない（部分否定）」という意味になるため、「誰も〜しない」と全面否定するときは「Nobody」または「No one」を主語にして単数動詞（turns on）を使います。「camera」には所有格「their」も補います。",
+    examples: [
+      "Nobody turns on their camera during large online meetings.",
+      "Everyone keeps their camera off to save bandwidth."
+    ],
+    tags: ["grammar", "negation", "business"],
+    mastered: false
+  },
+  {
+    id: "2026-12-10-01",
+    date: "2026-12-10",
+    category: "Grammar",
+    whatISaid: "In my work time, I usually communicate with chat, so I hardly have time to verbal communication.",
+    correction: "During work hours, I usually communicate via chat, so I hardly have time for verbal communication.",
+    japanese: "勤務時間中はたいていチャットでやり取りするので、口頭で話す時間がほとんどありません。",
+    explanation:
+      "「勤務時間中に」は「in my work time」ではなく「during work hours」や「at work」と言います。「チャットで」という連絡手段は「via chat」または「by chat」が自然です。また、名詞（verbal communication）につなぐ前置詞は「to」ではなく「for」（動詞を使うなら「to communicate verbally」）にします。",
+    examples: [
+      "During work hours, I mostly communicate with my team via chat.",
+      "I rarely have time for verbal communication when working remotely."
+    ],
+    tags: ["grammar", "preposition", "business"],
+    mastered: false
+  },
+  {
     id: "2026-12-07-10",
     date: "2026-12-07",
     category: "Grammar",
