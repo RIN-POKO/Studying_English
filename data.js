@@ -2,6 +2,166 @@
 // 新しい表現を追加する場合は、配列の先頭（最新順）にオブジェクトを追加してください。
 window.ENGLISH_ENTRIES = [
   {
+    id: "2026-12-14-10",
+    date: "2026-12-14",
+    category: "Grammar",
+    whatISaid: "I use a lot of technologies, and I like study which is needed to make.",
+    correction: "I used a lot of technology, and I liked studying things needed to make stuff.",
+    japanese: "たくさんの技術に触れましたし、ものづくりに必要な勉強は好きでした。",
+    explanation:
+      "「科学技術全般」を指すときの「technology」は不可算名詞なので複数形にせず「a lot of technology」と言います。また、他動詞「make」の後ろには目的語（things / stuff）を補い、高校時代の話なので動詞も過去形（used / liked）にします。",
+    examples: [
+      "We used a lot of modern technology at my technical high school.",
+      "I enjoy studying subjects that help me build things."
+    ],
+    tags: ["grammar", "uncountable", "school"],
+    mastered: false
+  },
+  {
+    id: "2026-12-14-09",
+    date: "2026-12-14",
+    category: "Vocabulary",
+    whatISaid: "Shorinji Kenpo is mixed karate and judo.",
+    correction: "Shorinji Kenpo is a mix of karate and judo.",
+    japanese: "少林寺拳法は空手と柔道を合わせたような武道です。",
+    explanation:
+      "「AとBを合わせたもの」と説明するとき、「is mixed A and B」は文法的に不自然です。名詞を使って「is a mix of A and B（a combination of A and B）」とするか、動詞で「combines A and B」と表現します。",
+    examples: [
+      "This martial art is a mix of striking techniques and throws.",
+      "The course combines engineering and computer science."
+    ],
+    tags: ["vocabulary", "collocation", "hobby"],
+    mastered: false
+  },
+  {
+    id: "2026-12-14-08",
+    date: "2026-12-14",
+    category: "Grammar",
+    whatISaid: "I can't memorize the year which it happened.",
+    correction: "I can't memorize the year when it happened.",
+    japanese: "その出来事が起きた年号を覚えられません。",
+    explanation:
+      "「the year」のように「時」を表す名詞を説明し、後ろに完全な文（it happened）が続くときは、関係代名詞「which」ではなく関係副詞「when」（または「in which」）を使います。",
+    examples: [
+      "I always forget the exact year when historical events happened.",
+      "Do you remember the day when we first met?"
+    ],
+    tags: ["grammar", "relative-clause", "school"],
+    mastered: false
+  },
+  {
+    id: "2026-12-14-07",
+    date: "2026-12-14",
+    category: "Grammar",
+    whatISaid: "If I'm not receiving my suitcase before presentation, I had to print my presentation material at Spain's store.",
+    correction: "If I hadn't received my suitcase before the presentation, I would have had to print my materials at a store in Spain.",
+    japanese: "もし発表前にスーツケースを受け取れていなかったら、スペインのお店で資料を印刷しなければならなかったでしょう。",
+    explanation:
+      "過去の事実に反する仮定（「もし〜していなかったら…しなければならなかった」）は、仮定法過去完了の「If + 主語 + had(n't) + 過去分詞, 主語 + would have + 過去分詞」で表します。また、「スペインのお店」は「Spain's store」より「a store in Spain」が自然です。",
+    examples: [
+      "If I hadn't packed a backup file, I would have been in big trouble.",
+      "If she hadn't helped me, I wouldn't have gotten my luggage back in time."
+    ],
+    tags: ["grammar", "conditional", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-14-06",
+    date: "2026-12-14",
+    category: "Grammar",
+    whatISaid: "I asked him how to translate English to Spanish.",
+    correction: "I asked him to translate English into Spanish.",
+    japanese: "彼に英語をスペイン語に訳してくれるよう頼みました。",
+    explanation:
+      "「ask + 人 + how to 〜」は「どうやって〜するか方法を尋ねる」という意味になります。「〜してくれるよう頼む」と依頼するときは「ask + 人 + to 動詞」を使います。また、「AをBに翻訳する」は「translate A into B」と前置詞「into」を使うのが定番です。",
+    examples: [
+      "I asked a bilingual staff member to translate my question into Spanish.",
+      "Could you translate this email into English for me?"
+    ],
+    tags: ["grammar", "infinitive", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-14-05",
+    date: "2026-12-14",
+    category: "Grammar",
+    whatISaid: "So I was so tough.",
+    correction: "So it was really tough for me.",
+    japanese: "だから私にとって本当に大変でした。",
+    explanation:
+      "人（I）を主語にして「I was tough」と言うと「私（の性格や体）がタフ・手ごわいだった」という意味になってしまいます。「（状況が）大変だった・つらかった」と伝えたいときは出来事を主語にして「It was tough (for me).」と言います。",
+    examples: [
+      "Communicating without speaking Spanish was really tough for me.",
+      "It was tough to find someone who spoke both English and Spanish."
+    ],
+    tags: ["grammar", "subject", "daily"],
+    mastered: false
+  },
+  {
+    id: "2026-12-14-04",
+    date: "2026-12-14",
+    category: "Grammar",
+    whatISaid: "She searched the luggage where it is.",
+    correction: "She tracked down where my luggage was.",
+    japanese: "彼女は私の荷物がどこにあるか突き止めてくれました。",
+    explanation:
+      "「search + 場所」は「場所を捜索する」という意味になり、物を探すときは「search for + 物」とする必要があります。「どこにあるか突き止める・見つけ出す」という文脈では「track down」や「find out」を使うと自然です。過去の話なので節の中も時制を合わせて「was」にします。",
+    examples: [
+      "Thanks to my sister, she helped me find out where my luggage was.",
+      "The airline staff tracked down my lost suitcase at the airport."
+    ],
+    tags: ["grammar", "phrasal-verb", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-14-03",
+    date: "2026-12-14",
+    category: "Vocabulary",
+    whatISaid: "And first of all, I've lost my luggage.",
+    correction: "And worst of all, I lost my luggage.",
+    japanese: "しかも最悪なことに、荷物をなくしてしまいました。",
+    explanation:
+      "「first of all」は「まず第一に」という意味です。トラブルが重なって「さらに悪いことに・最悪なことに」と伝えたいときは「worst of all」や「to make matters worse」を使います。また、過去の特定の出来事なので現在完了（I've lost）ではなく過去形（I lost）にします。",
+    examples: [
+      "I was already nervous traveling alone, and worst of all, my luggage went missing.",
+      "It started raining, and to make matters worse, I forgot my umbrella."
+    ],
+    tags: ["vocabulary", "tense", "travel"],
+    mastered: false
+  },
+  {
+    id: "2026-12-14-02",
+    date: "2026-12-14",
+    category: "Grammar",
+    whatISaid: "Go to Spain for attending academic conferences is memorable.",
+    correction: "Going to Spain to attend an academic conference was a memorable experience.",
+    japanese: "学会に参加するためスペインに行ったことが思い出深いです。",
+    explanation:
+      "動詞句を文の主語にするときは原形（Go）ではなく動名詞（Going）にします。また、人の行動の目的を表す「〜するために」は「for + -ing」ではなくto不定詞（to attend）を使います（「for + -ing」は道具や仕組みの用途に使います）。",
+    examples: [
+      "Going abroad alone to attend a conference was nerve-wracking.",
+      "I traveled to Spain to present my research."
+    ],
+    tags: ["grammar", "gerund", "infinitive"],
+    mastered: false
+  },
+  {
+    id: "2026-12-14-01",
+    date: "2026-12-14",
+    category: "Preposition",
+    whatISaid: "So-so, because I'm busy for my work.",
+    correction: "So-so, because I'm busy with work.",
+    japanese: "まあまあです。仕事で忙しいので。",
+    explanation:
+      "「〜で忙しい」と言うときは前置詞「for」ではなく「with」を使い、「be busy with 〜」と表現します。なお、後ろに動作を続ける場合は「busy + 動名詞（-ing）」の形（例：busy working）にします。",
+    examples: [
+      "I've been really busy with work since I moved to a new position.",
+      "She's busy preparing for her presentation next week."
+    ],
+    tags: ["preposition", "collocation", "work"],
+    mastered: false
+  },
+  {
     id: "2026-12-10-10",
     date: "2026-12-10",
     category: "Vocabulary",
