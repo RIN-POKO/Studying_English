@@ -2,6 +2,166 @@
 // 新しい表現を追加する場合は、配列の先頭（最新順）にオブジェクトを追加してください。
 window.ENGLISH_ENTRIES = [
   {
+    id: "2026-12-15-10",
+    date: "2026-12-15",
+    category: "Naturalness",
+    whatISaid: "Its position is not good for me, so I will not decide Amazon job.",
+    correction: "The position wasn't a good fit for me, so I decided not to take the job at Amazon.",
+    japanese: "そのポジションは私に合わなかったので、Amazonの仕事は選ばないことにしました。",
+    explanation:
+      "「〜しないことに決める」は「not decide 〜」ではなく「decide not to + 動詞」で表します。また、仕事や環境が「自分に合っている」と言うときは「a good fit for me」を使うと非常に自然です。過去の出来事なので時制も過去形（wasn't / decided）にします。",
+    examples: [
+      "The role wasn't a good fit for me, so I decided not to accept the offer.",
+      "I decided not to go back to my hometown this December because of work."
+    ],
+    tags: ["naturalness", "infinitive", "career"],
+    mastered: false
+  },
+  {
+    id: "2026-12-15-09",
+    date: "2026-12-15",
+    category: "Grammar",
+    whatISaid: "I think it keeps me my motivation.",
+    correction: "I think it keeps me motivated.",
+    japanese: "それが私のモチベーションを保ってくれると思います。",
+    explanation:
+      "「keep + 人 + 形容詞（motivated）」の形で「人のやる気を保たせる」とすっきり表現できます。「keeps me my motivation」のように目的語を2つ並べるのは不自然です。名詞の「motivation」を使いたいときは「keeps my motivation up」と言います。",
+    examples: [
+      "Talking with people working in the industry really kept me motivated.",
+      "Setting small goals helps me keep my motivation up."
+    ],
+    tags: ["grammar", "collocation", "mindset"],
+    mastered: false
+  },
+  {
+    id: "2026-12-15-08",
+    date: "2026-12-15",
+    category: "Vocabulary",
+    whatISaid: "So I choose a maker like an automobile, a personal computer, an appliance.",
+    correction: "So I chose a manufacturer, such as an automaker, PC maker, or home appliance company.",
+    japanese: "そのため、自動車やパソコン、家電などのメーカーを選びました。",
+    explanation:
+      "日本語の「メーカー（製造会社）」をそのまま「a maker」と言うのは和製英語的で不自然です。単独で「メーカー」と言うときは「a manufacturer」を使います（「automaker」「PC maker」のように製品名と組み合わせた複合語なら自然です）。",
+    examples: [
+      "I wanted to work for a manufacturer where I can build physical products.",
+      "Japan is well known for its automobile and electronics manufacturers."
+    ],
+    tags: ["vocabulary", "wasei-eigo", "business"],
+    mastered: false
+  },
+  {
+    id: "2026-12-15-07",
+    date: "2026-12-15",
+    category: "Idioms",
+    whatISaid: "Now I am a software and hardware engineer, so I came to my dream.",
+    correction: "Now I'm a software and hardware engineer, so my dream came true.",
+    japanese: "今はソフトウェアとハードウェア両方のエンジニアになり、夢がかないました。",
+    explanation:
+      "「夢がかなう」は「come to my dream」ではなく「my dream came true」が英語の定番表現です。自分を主語にしたい場合は「I achieved my dream.」や「I made my dream come true.」と言います。",
+    examples: [
+      "Working as both a software and hardware engineer made my dream come true.",
+      "I hope your dream of traveling around Europe comes true."
+    ],
+    tags: ["idioms", "collocation", "career"],
+    mastered: false
+  },
+  {
+    id: "2026-12-15-06",
+    date: "2026-12-15",
+    category: "Preposition",
+    whatISaid: "My company has a lot office in Japan, so we can work at Hokkaido, Osaka, Tokyo, and Nagoya.",
+    correction: "My company has a lot of offices in Japan, so we can work in Hokkaido, Osaka, Tokyo, and Nagoya.",
+    japanese: "私の会社は日本各地に多くのオフィスがあるので、北海道や大阪、東京、名古屋などで働けます。",
+    explanation:
+      "都市や都道府県など広いエリアの中で働くときは、前置詞「at」ではなく「in」を使います（「at」は特定の建物や地点に使います）。また、「たくさんの〜」は「a lot of + 複数名詞（offices）」の形にします。",
+    examples: [
+      "Our company has offices in Tokyo, Osaka, and Nagoya.",
+      "I work at an office in central Tokyo."
+    ],
+    tags: ["preposition", "plural", "work"],
+    mastered: false
+  },
+  {
+    id: "2026-12-15-05",
+    date: "2026-12-15",
+    category: "Grammar",
+    whatISaid: "I couldn't choice the company because of money.",
+    correction: "I couldn't choose that company because of the salary.",
+    japanese: "給与面の理由で、その会社を選ぶことができませんでした。",
+    explanation:
+      "「choice」は名詞（選択）なので、助動詞「couldn't」の後ろには置けません。動詞の「choose（選ぶ）」を使います。また、就職先を決める文脈での「お金」は「money」より「the salary」と言うとビジネスらしく自然です。",
+    examples: [
+      "It was hard to choose between two great job offers.",
+      "I had to make a difficult choice about my career."
+    ],
+    tags: ["grammar", "part-of-speech", "business"],
+    mastered: false
+  },
+  {
+    id: "2026-12-15-04",
+    date: "2026-12-15",
+    category: "Grammar",
+    whatISaid: "I worked software engineer at a robot company as internship and part-time job.",
+    correction: "I worked as a software engineer at a robotics company as an intern and part-timer.",
+    japanese: "ロボット企業で、インターンやアルバイトとしてソフトウェアエンジニアの仕事をしていました。",
+    explanation:
+      "「〜（職種）として働く」と言うときは「work as a + 職種」のように前置詞「as」と冠詞が必要です。また、人を指す場合は「internship（制度）」ではなく「an intern（インターン生）」、「part-time job（仕事）」ではなく「a part-timer（アルバイト従業員）」を使います。",
+    examples: [
+      "During university, I worked as an intern at a robotics company.",
+      "She works as a hardware engineer in Tokyo."
+    ],
+    tags: ["grammar", "preposition", "work"],
+    mastered: false
+  },
+  {
+    id: "2026-12-15-03",
+    date: "2026-12-15",
+    category: "Preposition",
+    whatISaid: "There are a lot of food stalls in New Year's, so I want to go with my friends.",
+    correction: "There are a lot of food stalls on New Year's Day, so I want to go with my friends.",
+    japanese: "お正月には屋台がたくさん出るので、友達と行きたいです。",
+    explanation:
+      "「元日に・お正月に」と言うときは前置詞「in」ではなく、特定の日には「on New Year's Day」、お正月期間全体を指すときは「during the New Year holidays」や「for New Year's」を使います。",
+    examples: [
+      "I'm planning to visit a nearby shrine on New Year's Day.",
+      "Many people go back to their hometowns during the New Year holidays."
+    ],
+    tags: ["preposition", "time", "culture"],
+    mastered: false
+  },
+  {
+    id: "2026-12-15-02",
+    date: "2026-12-15",
+    category: "Grammar",
+    whatISaid: "In my previous work, I don't have to go to the office, but by now, I have to go to the office.",
+    correction: "In my previous role, I didn't have to go to the office, but now I have to.",
+    japanese: "前の部署では出社する必要がありませんでしたが、今は出社しなければなりません。",
+    explanation:
+      "過去と現在を対比して「でも今は〜」と言うときは、「by now（今ごろまでには）」ではなくシンプルに「but now」を使います。また、以前の仕事の話なので「don't have to」は過去形の「didn't have to」にします。",
+    examples: [
+      "In my previous role, I worked fully remotely, but now I commute to the office.",
+      "I used to hate coffee, but now I drink it every morning."
+    ],
+    tags: ["grammar", "tense", "work"],
+    mastered: false
+  },
+  {
+    id: "2026-12-15-01",
+    date: "2026-12-15",
+    category: "Phrasal Verb",
+    whatISaid: "I may fall down asleep after lunch.",
+    correction: "I might fall asleep after lunch.",
+    japanese: "昼食のあと眠ってしまうかもしれません。",
+    explanation:
+      "「眠りに落ちる・寝落ちする」は「fall down asleep」ではなく「fall asleep」と言います。「fall down」は「（地面に）転ぶ・倒れる」という意味の別の句動詞なので、「down」は入れません。",
+    examples: [
+      "If I eat too much for lunch, I tend to fall asleep in the afternoon.",
+      "I fell asleep on the train on my way home."
+    ],
+    tags: ["phrasal-verb", "sleep", "daily"],
+    mastered: false
+  },
+  {
     id: "2026-12-14-10",
     date: "2026-12-14",
     category: "Grammar",
