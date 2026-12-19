@@ -217,7 +217,9 @@
     .btn:focus-visible,
     .pill:focus-visible,
     .mastered-btn:focus-visible,
-    .reveal-btn:focus-visible {
+    .reveal-btn:focus-visible,
+    .tts-select:focus-visible,
+    .speak-btn:focus-visible {
       outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
@@ -243,7 +245,7 @@
       transition: background-color 0.15s, border-color 0.15s, color 0.15s;
     }
 
-    .btn:hover:not(:disabled) {
+    .btn:not([aria-pressed="true"]):hover:not(:disabled) {
       background: var(--surface-muted);
     }
 
@@ -251,6 +253,74 @@
       background: var(--primary);
       border-color: var(--primary);
       color: var(--primary-text);
+    }
+
+    .btn[aria-pressed="true"]:hover:not(:disabled) {
+      filter: brightness(0.94);
+    }
+
+    .tts-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-block-start: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tts-bar .btn {
+      padding-block: 6px;
+      padding-inline: 11px;
+      font-size: 0.82rem;
+    }
+
+    .tts-select {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding-block: 6px;
+      padding-inline: 10px;
+      cursor: pointer;
+    }
+
+    .tts-select[hidden] {
+      display: none;
+    }
+
+    .tts-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-block: 3px;
+      padding-inline: 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tts-status[data-state="ready"] {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .tts-status[data-state="loading"] {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tts-status[data-state="error"] {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .tts-status[hidden] {
+      display: none;
     }
 
     .category-pills {
@@ -530,6 +600,7 @@
       font-weight: 600;
       line-height: 1.4;
       flex-shrink: 0;
+      cursor: pointer;
       transition: border-color 0.15s, color 0.15s, background-color 0.15s;
     }
 
@@ -538,10 +609,15 @@
       color: var(--primary);
     }
 
-    .speak-btn.is-speaking {
+    .speak-btn.is-speaking,
+    .speak-btn.is-loading {
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary);
+    }
+
+    .speak-btn.is-loading {
+      cursor: progress;
     }
 
     .example-item {
@@ -777,6 +853,31 @@
           <button type="button" id="reload-latest" class="btn" title="最新のデータを再読み込み">🔄 最新に更新</button>
           <button type="button" id="send-anki" class="btn" title="AnkiConnect経由でAnkiに送信">📥 Anki に送信</button>
         </div>
+        <div class="tts-bar" role="group" aria-label="音声読み上げ設定">
+          <button type="button" id="toggle-tts-engine" class="btn" aria-pressed="false" title="ブラウザ標準音声と Kokoro AI 音声を切り替え">
+            🗣️ 音声: ブラウザ標準
+          </button>
+          <label for="kokoro-voice" class="visually-hidden">Kokoro 音声を選択</label>
+          <select id="kokoro-voice" class="tts-select" aria-label="Kokoro 音声" hidden>
+            <option value="af_heart">🇺🇸 Heart (女性 · おすすめ)</option>
+            <option value="af_bella">🇺🇸 Bella (女性 · クリア)</option>
+            <option value="af_nicole">🇺🇸 Nicole (女性 · 落ち着き)</option>
+            <option value="af_sarah">🇺🇸 Sarah (女性)</option>
+            <option value="am_michael">🇺🇸 Michael (男性)</option>
+            <option value="am_fenrir">🇺🇸 Fenrir (男性)</option>
+            <option value="am_puck">🇺🇸 Puck (男性)</option>
+            <option value="bf_emma">🇬🇧 Emma (英国女性)</option>
+            <option value="bm_george">🇬🇧 George (英国男性)</option>
+          </select>
+          <label for="tts-speed" class="visually-hidden">読み上げ速度</label>
+          <select id="tts-speed" class="tts-select" aria-label="読み上げ速度">
+            <option value="0.85">速度 0.85x</option>
+            <option value="0.95" selected>速度 0.95x</option>
+            <option value="1.0">速度 1.0x</option>
+            <option value="1.15">速度 1.15x</option>
+          </select>
+          <span id="tts-status" class="tts-status" aria-live="polite" hidden></span>
+        </div>
         <div class="category-pills" id="category-pills" role="group" aria-label="カテゴリ絞り込み"></div>
       </search>
 
@@ -790,6 +891,9 @@
     (function () {
       const STORAGE_KEY = "english_mistake_log_mastered_v1";
       const BOOKMARK_KEY = "english_mistake_log_bookmarked_v1";
+      const TTS_ENGINE_KEY = "english_mistake_log_tts_engine_v1";
+      const KOKORO_VOICE_KEY = "english_mistake_log_kokoro_voice_v1";
+      const TTS_SPEED_KEY = "english_mistake_log_tts_speed_v1";
       let entries = [];
 
       let savedMastered = {};
@@ -806,6 +910,26 @@
         savedBookmarks = {};
       }
 
+      let savedTtsEngine = "browser";
+      let savedKokoroVoice = "af_heart";
+      let savedTtsSpeed = 0.95;
+      try {
+        const storedEngine = localStorage.getItem(TTS_ENGINE_KEY);
+        if (storedEngine === "kokoro" || storedEngine === "browser") {
+          savedTtsEngine = storedEngine;
+        }
+        const storedVoice = localStorage.getItem(KOKORO_VOICE_KEY);
+        if (storedVoice) {
+          savedKokoroVoice = storedVoice;
+        }
+        const storedSpeed = parseFloat(localStorage.getItem(TTS_SPEED_KEY) || "");
+        if (Number.isFinite(storedSpeed) && storedSpeed >= 0.5 && storedSpeed <= 2.0) {
+          savedTtsSpeed = storedSpeed;
+        }
+      } catch (_) {
+        // ignore storage errors
+      }
+
       const state = {
         query: "",
         category: "All",
@@ -817,7 +941,10 @@
         flashcardIndex: 0,
         flashcardRevealed: false,
         flashcardOrder: null,
-        flashcardFiltersOpen: false
+        flashcardFiltersOpen: false,
+        ttsEngine: savedTtsEngine,
+        kokoroVoice: savedKokoroVoice,
+        ttsSpeed: savedTtsSpeed
       };
 
       const els = {
@@ -833,6 +960,10 @@
         toggleFlashcard: document.getElementById("toggle-flashcard"),
         reloadLatest: document.getElementById("reload-latest"),
         sendAnki: document.getElementById("send-anki"),
+        toggleTtsEngine: document.getElementById("toggle-tts-engine"),
+        kokoroVoiceSelect: document.getElementById("kokoro-voice"),
+        ttsSpeedSelect: document.getElementById("tts-speed"),
+        ttsStatus: document.getElementById("tts-status"),
         categoryPills: document.getElementById("category-pills"),
         resultsStatus: document.getElementById("results-status"),
         cardsContainer: document.getElementById("cards-container")
@@ -979,11 +1110,32 @@
         return true;
       }
 
-      const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+      const canUseBrowserTTS = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+      const canUseKokoro = typeof Worker !== "undefined" && window.location.protocol !== "file:";
+      const canSpeak = canUseBrowserTTS || canUseKokoro;
+
+      if (state.ttsEngine === "kokoro" && !canUseKokoro) {
+        state.ttsEngine = "browser";
+      }
+
       let activeSpeakBtn = null;
       let preferredVoice = null;
       let currentUtterance = null;
       let speakTimer = null;
+
+      // Kokoro TTS (Web Worker + Web Audio API)
+      let kokoroWorker = null;
+      let kokoroStatus = "idle"; // "idle" | "loading" | "ready" | "error"
+      let kokoroDeviceLabel = "";
+      let kokoroLoadPercent = 0;
+      let kokoroAudioCtx = null;
+      let currentAudioSource = null;
+      let currentHtmlAudio = null;
+      let speakRequestSeq = 0;
+      let activeRequestId = 0;
+      const pendingKokoroRequests = new Map();
+      const kokoroAudioCache = new Map();
+      const KOKORO_CACHE_LIMIT = 60;
 
       const NATURAL_VOICE_NAMES = [
         "Microsoft Aria",
@@ -1011,7 +1163,7 @@
         /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
 
       function getEnglishVoices() {
-        if (!canSpeak) return [];
+        if (!canUseBrowserTTS) return [];
         const voices = window.speechSynthesis.getVoices() || [];
         return voices.filter(
           (v) => v.lang && v.lang.toLowerCase().startsWith("en") && !EXCLUDED_VOICE_PATTERN.test(v.name || "")
@@ -1051,7 +1203,7 @@
         );
       }
 
-      if (canSpeak) {
+      if (canUseBrowserTTS) {
         preferredVoice = pickEnglishVoice();
         if (typeof window.speechSynthesis.addEventListener === "function") {
           window.speechSynthesis.addEventListener("voiceschanged", () => {
@@ -1060,38 +1212,300 @@
         }
       }
 
+      function setTtsStatus(text, statusState) {
+        if (!els.ttsStatus) return;
+        if (!text) {
+          els.ttsStatus.hidden = true;
+          els.ttsStatus.textContent = "";
+          els.ttsStatus.removeAttribute("data-state");
+          return;
+        }
+        els.ttsStatus.hidden = false;
+        els.ttsStatus.textContent = text;
+        if (statusState) {
+          els.ttsStatus.setAttribute("data-state", statusState);
+        } else {
+          els.ttsStatus.removeAttribute("data-state");
+        }
+      }
+
+      function syncTtsUi() {
+        const isKokoro = state.ttsEngine === "kokoro";
+        if (els.toggleTtsEngine) {
+          els.toggleTtsEngine.setAttribute("aria-pressed", String(isKokoro));
+          els.toggleTtsEngine.textContent = isKokoro ? "🧠 音声: Kokoro AI" : "🗣️ 音声: ブラウザ標準";
+          els.toggleTtsEngine.disabled = !canUseKokoro && !isKokoro;
+          if (!canUseKokoro) {
+            els.toggleTtsEngine.title = "Kokoro AI 音声は HTTPS / localhost 環境で利用できます";
+          }
+        }
+        if (els.kokoroVoiceSelect) {
+          els.kokoroVoiceSelect.hidden = !isKokoro;
+          if (els.kokoroVoiceSelect.value !== state.kokoroVoice) {
+            els.kokoroVoiceSelect.value = state.kokoroVoice;
+          }
+        }
+        if (els.ttsSpeedSelect) {
+          const speedStr = String(state.ttsSpeed);
+          if ([...els.ttsSpeedSelect.options].some((o) => o.value === speedStr)) {
+            els.ttsSpeedSelect.value = speedStr;
+          }
+        }
+        if (!isKokoro) {
+          setTtsStatus("", "");
+        } else if (kokoroStatus === "ready") {
+          setTtsStatus(`準備完了 (${kokoroDeviceLabel})`, "ready");
+        } else if (kokoroStatus === "loading") {
+          const suffix = kokoroLoadPercent > 0 ? ` ${kokoroLoadPercent}%` : "...";
+          setTtsStatus(`モデル読込中${suffix}`, "loading");
+        } else if (kokoroStatus === "error") {
+          setTtsStatus("読込失敗（ブラウザ音声で代替）", "error");
+        } else {
+          setTtsStatus("初回のみモデル取得（約90MB〜・キャッシュ保存）", "");
+        }
+      }
+
+      function setAudioCache(key, value) {
+        if (kokoroAudioCache.has(key)) {
+          kokoroAudioCache.delete(key);
+        }
+        kokoroAudioCache.set(key, value);
+        if (kokoroAudioCache.size > KOKORO_CACHE_LIMIT) {
+          const oldestKey = kokoroAudioCache.keys().next().value;
+          kokoroAudioCache.delete(oldestKey);
+        }
+      }
+
+      function ensureKokoroWorker() {
+        if (!canUseKokoro) {
+          throw new Error("この環境では Kokoro Worker を起動できません。");
+        }
+        if (kokoroWorker) return kokoroWorker;
+
+        const workerUrl = new URL("./kokoro-worker.js", window.location.href);
+        kokoroWorker = new Worker(workerUrl, { type: "module" });
+        kokoroWorker.addEventListener("message", (event) => {
+          const msg = event.data || {};
+          if (msg.type === "status") {
+            if (msg.state === "loading") {
+              kokoroStatus = "loading";
+              if (state.ttsEngine === "kokoro") {
+                setTtsStatus(msg.message || "モデル読込中...", "loading");
+              }
+            }
+          } else if (msg.type === "progress") {
+            kokoroStatus = "loading";
+            kokoroLoadPercent = typeof msg.percent === "number" ? msg.percent : 0;
+            if (state.ttsEngine === "kokoro") {
+              setTtsStatus(`モデル読込中 ${kokoroLoadPercent}%`, "loading");
+            }
+            if (activeSpeakBtn && activeSpeakBtn.classList.contains("is-loading")) {
+              activeSpeakBtn.textContent = `⏳ 読込中 ${kokoroLoadPercent}%`;
+            }
+          } else if (msg.type === "ready") {
+            kokoroStatus = "ready";
+            kokoroLoadPercent = 100;
+            kokoroDeviceLabel = `${String(msg.device || "wasm").toUpperCase()} / ${msg.dtype || "q8"}`;
+            if (state.ttsEngine === "kokoro") {
+              setTtsStatus(`準備完了 (${kokoroDeviceLabel})`, "ready");
+            }
+            if (activeSpeakBtn && activeSpeakBtn.classList.contains("is-loading")) {
+              activeSpeakBtn.textContent = "⏳ 生成中...";
+            }
+          } else if (msg.type === "audio") {
+            const pending = pendingKokoroRequests.get(msg.id);
+            if (pending) {
+              pendingKokoroRequests.delete(msg.id);
+              pending.resolve(msg.wavBuffer);
+            }
+          } else if (msg.type === "error") {
+            const detail = msg.message || "Kokoro 音声生成エラー";
+            console.warn("[Kokoro TTS]", detail);
+            if (msg.id && pendingKokoroRequests.has(msg.id)) {
+              const pending = pendingKokoroRequests.get(msg.id);
+              pendingKokoroRequests.delete(msg.id);
+              pending.reject(new Error(detail));
+            } else {
+              kokoroStatus = "error";
+              if (els.ttsStatus) els.ttsStatus.title = detail;
+              if (state.ttsEngine === "kokoro") {
+                setTtsStatus("読込失敗（ブラウザ音声で代替）", "error");
+              }
+            }
+          }
+        });
+
+        kokoroWorker.addEventListener("error", (err) => {
+          const detail = err && err.message ? err.message : "Worker エラー";
+          console.warn("[Kokoro TTS Worker]", detail);
+          kokoroStatus = "error";
+          if (els.ttsStatus) els.ttsStatus.title = detail;
+          if (state.ttsEngine === "kokoro") {
+            setTtsStatus("読込失敗（ブラウザ音声で代替）", "error");
+          }
+          for (const [, pending] of pendingKokoroRequests) {
+            pending.reject(new Error(detail));
+          }
+          pendingKokoroRequests.clear();
+          kokoroWorker.terminate();
+          kokoroWorker = null;
+        });
+
+        return kokoroWorker;
+      }
+
+      function preloadKokoro() {
+        if (!canUseKokoro || kokoroStatus === "ready" || kokoroStatus === "loading") return;
+        try {
+          kokoroStatus = "loading";
+          kokoroLoadPercent = 0;
+          if (els.ttsStatus) els.ttsStatus.title = "";
+          syncTtsUi();
+          const worker = ensureKokoroWorker();
+          worker.postMessage({ type: "init" });
+        } catch (err) {
+          kokoroStatus = "error";
+          if (els.ttsStatus) els.ttsStatus.title = err && err.message ? err.message : String(err);
+          syncTtsUi();
+        }
+      }
+
+      function ensureAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!kokoroAudioCtx) {
+          kokoroAudioCtx = new AudioCtx();
+        }
+        if (kokoroAudioCtx.state === "suspended") {
+          kokoroAudioCtx.resume().catch(() => {});
+        }
+        return kokoroAudioCtx;
+      }
+
       function resetSpeakState() {
         currentUtterance = null;
         if (activeSpeakBtn) {
-          activeSpeakBtn.classList.remove("is-speaking");
+          activeSpeakBtn.classList.remove("is-speaking", "is-loading");
           activeSpeakBtn.textContent = "🔊 再生";
           activeSpeakBtn.setAttribute("aria-pressed", "false");
+          activeSpeakBtn.removeAttribute("aria-busy");
           activeSpeakBtn = null;
         }
       }
 
       function stopSpeaking() {
+        activeRequestId = 0;
         if (speakTimer) {
           clearTimeout(speakTimer);
           speakTimer = null;
         }
-        if (canSpeak && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        if (currentAudioSource) {
+          try {
+            currentAudioSource.onended = null;
+            currentAudioSource.stop();
+            currentAudioSource.disconnect();
+          } catch (_) {
+            // ignore already stopped source
+          }
+          currentAudioSource = null;
+        }
+        if (currentHtmlAudio) {
+          try {
+            currentHtmlAudio.onended = null;
+            currentHtmlAudio.onerror = null;
+            currentHtmlAudio.pause();
+            if (currentHtmlAudio.dataset && currentHtmlAudio.dataset.objectUrl) {
+              URL.revokeObjectURL(currentHtmlAudio.dataset.objectUrl);
+            }
+          } catch (_) {
+            // ignore audio stop error
+          }
+          currentHtmlAudio = null;
+        }
+        if (currentUtterance) {
+          currentUtterance.onend = null;
+          currentUtterance.onerror = null;
+          currentUtterance = null;
+        }
+        if (canUseBrowserTTS && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
           window.speechSynthesis.cancel();
         }
         resetSpeakState();
       }
 
-      function speakText(text, btn) {
-        if (!canSpeak || !text) return;
-        const wasSameActive = activeSpeakBtn === btn && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
-        const needsCancel = window.speechSynthesis.speaking || window.speechSynthesis.pending;
-        stopSpeaking();
-        if (wasSameActive) return;
+      function playDecodedAudio(audioBuffer, btn, requestId) {
+        if (requestId !== activeRequestId) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) {
+          resetSpeakState();
+          return;
+        }
+        const source = ctx.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(ctx.destination);
+        source.onended = () => {
+          if (currentAudioSource === source) {
+            currentAudioSource = null;
+            if (activeRequestId === requestId) {
+              activeRequestId = 0;
+              resetSpeakState();
+            }
+          }
+        };
+        currentAudioSource = source;
+        activeSpeakBtn = btn;
+        btn.classList.remove("is-loading");
+        btn.classList.add("is-speaking");
+        btn.textContent = "■ 停止";
+        btn.setAttribute("aria-pressed", "true");
+        btn.removeAttribute("aria-busy");
+        source.start(0);
+      }
 
+      function playWavBufferFallback(wavBuffer, btn, requestId) {
+        if (requestId !== activeRequestId) return;
+        const blob = new Blob([wavBuffer], { type: "audio/wav" });
+        const objectUrl = URL.createObjectURL(blob);
+        const audio = new Audio(objectUrl);
+        audio.dataset.objectUrl = objectUrl;
+        audio.onended = () => {
+          URL.revokeObjectURL(objectUrl);
+          if (currentHtmlAudio === audio) {
+            currentHtmlAudio = null;
+            if (activeRequestId === requestId) {
+              activeRequestId = 0;
+              resetSpeakState();
+            }
+          }
+        };
+        audio.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          if (currentHtmlAudio === audio) {
+            currentHtmlAudio = null;
+            resetSpeakState();
+          }
+        };
+        currentHtmlAudio = audio;
+        activeSpeakBtn = btn;
+        btn.classList.remove("is-loading");
+        btn.classList.add("is-speaking");
+        btn.textContent = "■ 停止";
+        btn.setAttribute("aria-pressed", "true");
+        btn.removeAttribute("aria-busy");
+        audio.play().catch(() => {
+          resetSpeakState();
+        });
+      }
+
+      function speakWithBrowserTTS(text, btn, needsCancel) {
+        if (!canUseBrowserTTS) {
+          resetSpeakState();
+          return;
+        }
         const startSpeak = (useVoice = true) => {
           const utterance = new SpeechSynthesisUtterance(text);
           utterance.lang = "en-US";
-          utterance.rate = 0.95;
+          utterance.rate = state.ttsSpeed;
 
           if (useVoice) {
             if (!preferredVoice) {
@@ -1105,8 +1519,17 @@
             }
           }
 
-          utterance.onend = resetSpeakState;
-          utterance.onerror = () => {
+          utterance.onend = () => {
+            if (currentUtterance === utterance) {
+              resetSpeakState();
+            }
+          };
+          utterance.onerror = (event) => {
+            if (currentUtterance !== utterance) return;
+            if (event && (event.error === "canceled" || event.error === "interrupted")) {
+              resetSpeakState();
+              return;
+            }
             if (useVoice && utterance.voice) {
               startSpeak(false);
               return;
@@ -1116,9 +1539,11 @@
           currentUtterance = utterance;
 
           activeSpeakBtn = btn;
+          btn.classList.remove("is-loading");
           btn.classList.add("is-speaking");
           btn.textContent = "■ 停止";
           btn.setAttribute("aria-pressed", "true");
+          btn.removeAttribute("aria-busy");
           if (window.speechSynthesis.paused) {
             window.speechSynthesis.resume();
           }
@@ -1135,10 +1560,152 @@
         }
       }
 
+      async function speakWithKokoro(text, btn) {
+        const requestId = ++speakRequestSeq;
+        activeRequestId = requestId;
+        const voice = state.kokoroVoice;
+        const speed = state.ttsSpeed;
+        const cacheKey = `${voice}|${speed}|${text}`;
+
+        // ユーザー操作の同期コンテキスト内で AudioContext をアンロック（Safari/iOS 対策）
+        const ctx = ensureAudioContext();
+
+        const cached = kokoroAudioCache.get(cacheKey);
+        if (cached) {
+          if (ctx && cached instanceof AudioBuffer) {
+            playDecodedAudio(cached, btn, requestId);
+            return;
+          }
+          if (cached instanceof ArrayBuffer) {
+            playWavBufferFallback(cached, btn, requestId);
+            return;
+          }
+        }
+
+        activeSpeakBtn = btn;
+        btn.classList.add("is-loading");
+        btn.setAttribute("aria-pressed", "true");
+        btn.setAttribute("aria-busy", "true");
+        btn.textContent =
+          kokoroStatus === "ready"
+            ? "⏳ 生成中..."
+            : kokoroLoadPercent > 0
+              ? `⏳ 読込中 ${kokoroLoadPercent}%`
+              : "⏳ 読込中...";
+
+        try {
+          if (kokoroStatus === "idle") {
+            kokoroStatus = "loading";
+            syncTtsUi();
+          }
+          const worker = ensureKokoroWorker();
+          const wavBuffer = await new Promise((resolve, reject) => {
+            pendingKokoroRequests.set(requestId, { resolve, reject });
+            worker.postMessage({
+              type: "generate",
+              id: requestId,
+              text,
+              voice,
+              speed
+            });
+          });
+
+          if (ctx) {
+            const decoded = await ctx.decodeAudioData(wavBuffer.slice(0));
+            setAudioCache(cacheKey, decoded);
+            if (requestId === activeRequestId) {
+              playDecodedAudio(decoded, btn, requestId);
+            }
+          } else {
+            setAudioCache(cacheKey, wavBuffer);
+            if (requestId === activeRequestId) {
+              playWavBufferFallback(wavBuffer, btn, requestId);
+            }
+          }
+        } catch (err) {
+          const detail = err && err.message ? err.message : String(err);
+          console.warn("[Kokoro TTS fallback]", detail);
+          kokoroStatus = "error";
+          if (els.ttsStatus) els.ttsStatus.title = detail;
+          syncTtsUi();
+          if (requestId === activeRequestId) {
+            activeRequestId = 0;
+            if (canUseBrowserTTS) {
+              speakWithBrowserTTS(text, btn, false);
+            } else {
+              resetSpeakState();
+            }
+          }
+        }
+      }
+
+      function speakText(text, btn) {
+        if (!canSpeak || !text) return;
+        const wasSameActive = activeSpeakBtn === btn;
+        const needsCancel = canUseBrowserTTS && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
+        stopSpeaking();
+        if (wasSameActive) return;
+
+        if (state.ttsEngine === "kokoro" && canUseKokoro && kokoroStatus !== "error") {
+          speakWithKokoro(text, btn);
+        } else {
+          speakWithBrowserTTS(text, btn, needsCancel);
+        }
+      }
+
       function speakBtnHtml(text, label) {
         if (!canSpeak || !text) return "";
         return `<button type="button" class="speak-btn" aria-label="${escapeHtml(label)}" aria-pressed="false" data-speak-text="${escapeHtml(text)}">🔊 再生</button>`;
       }
+
+      if (els.toggleTtsEngine) {
+        els.toggleTtsEngine.addEventListener("click", () => {
+          if (!canUseKokoro) return;
+          stopSpeaking();
+          state.ttsEngine = state.ttsEngine === "kokoro" ? "browser" : "kokoro";
+          try {
+            localStorage.setItem(TTS_ENGINE_KEY, state.ttsEngine);
+          } catch (_) {
+            // ignore
+          }
+          if (state.ttsEngine === "kokoro" && kokoroStatus === "error") {
+            kokoroStatus = "idle";
+          }
+          syncTtsUi();
+          if (state.ttsEngine === "kokoro") {
+            preloadKokoro();
+          }
+        });
+      }
+
+      if (els.kokoroVoiceSelect) {
+        els.kokoroVoiceSelect.addEventListener("change", (e) => {
+          stopSpeaking();
+          state.kokoroVoice = e.target.value;
+          try {
+            localStorage.setItem(KOKORO_VOICE_KEY, state.kokoroVoice);
+          } catch (_) {
+            // ignore
+          }
+        });
+      }
+
+      if (els.ttsSpeedSelect) {
+        els.ttsSpeedSelect.addEventListener("change", (e) => {
+          stopSpeaking();
+          const parsed = parseFloat(e.target.value);
+          if (Number.isFinite(parsed)) {
+            state.ttsSpeed = parsed;
+            try {
+              localStorage.setItem(TTS_SPEED_KEY, String(state.ttsSpeed));
+            } catch (_) {
+              // ignore
+            }
+          }
+        });
+      }
+
+      syncTtsUi();
 
       function getFilteredEntries() {
         const dir = state.sortOrder === "asc" ? 1 : -1;
