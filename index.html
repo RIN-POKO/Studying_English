@@ -1034,8 +1034,8 @@
           <label for="tts-speed" class="visually-hidden">読み上げ速度</label>
           <select id="tts-speed" class="tts-select" aria-label="読み上げ速度">
             <option value="0.85">速度 0.85x</option>
-            <option value="0.95" selected>速度 0.95x</option>
-            <option value="1.0">速度 1.0x</option>
+            <option value="0.95">速度 0.95x</option>
+            <option value="1.0" selected>速度 1.0x</option>
             <option value="1.15">速度 1.15x</option>
           </select>
           <button type="button" id="open-azure-settings" class="btn" title="Azure AI Speech のリージョンと API キーを設定">
@@ -1070,19 +1070,19 @@
           id="azure-region-input"
           class="settings-input"
           list="azure-region-list"
-          placeholder="例: japaneast"
+          placeholder="例: eastus"
           autocomplete="off"
           spellcheck="false"
         />
         <datalist id="azure-region-list">
+          <option value="eastus"></option>
           <option value="japaneast"></option>
           <option value="japanwest"></option>
-          <option value="eastus"></option>
           <option value="westus2"></option>
           <option value="southeastasia"></option>
           <option value="westeurope"></option>
         </datalist>
-        <span class="settings-hint">Azure Portal の Speech リソース概要にある「場所/地域」を小文字で入力（例: japaneast）</span>
+        <span class="settings-hint">Azure Portal の Speech リソース概要にある「場所/地域」を小文字で入力（例: eastus）</span>
       </div>
 
       <div class="settings-field">
@@ -1144,9 +1144,9 @@
 
       let savedTtsEngine = "browser";
       let savedAzureVoice = "en-US-Ava:DragonHDLatestNeural";
-      let savedAzureRegion = "japaneast";
+      let savedAzureRegion = "eastus";
       let savedAzureKey = "";
-      let savedTtsSpeed = 0.95;
+      let savedTtsSpeed = 1.0;
       try {
         const storedEngine = localStorage.getItem(TTS_ENGINE_KEY);
         if (storedEngine === "azure" || storedEngine === "browser") {
@@ -1664,9 +1664,9 @@
           }
         }
         if (els.ttsSpeedSelect) {
-          const speedStr = String(state.ttsSpeed);
-          if ([...els.ttsSpeedSelect.options].some((o) => o.value === speedStr)) {
-            els.ttsSpeedSelect.value = speedStr;
+          const matchedOpt = [...els.ttsSpeedSelect.options].find((o) => Number(o.value) === Number(state.ttsSpeed));
+          if (matchedOpt) {
+            els.ttsSpeedSelect.value = matchedOpt.value;
           }
         }
         if (!isAzure) {
@@ -1685,7 +1685,7 @@
         const cleanRegion = normalizeAzureRegion(options.region);
         const cleanKey = String(options.key || "").trim();
         if (!isValidAzureRegion(cleanRegion)) {
-          throw new Error("リージョン名が不正です（例: japaneast）");
+          throw new Error("リージョン名が不正です（例: eastus）");
         }
         if (!cleanKey) {
           throw new Error("API キーが未入力です");
@@ -2049,7 +2049,7 @@
       function openAzureSettingsDialog() {
         if (!els.azureDialog) return;
         if (els.azureRegionInput) {
-          els.azureRegionInput.value = state.azureRegion || "japaneast";
+          els.azureRegionInput.value = state.azureRegion || "eastus";
         }
         if (els.azureKeyInput) {
           els.azureKeyInput.value = state.azureKey || "";
@@ -2147,7 +2147,7 @@
           const region = normalizeAzureRegion(els.azureRegionInput ? els.azureRegionInput.value : "");
           const key = String(els.azureKeyInput ? els.azureKeyInput.value : "").trim();
           if (!isValidAzureRegion(region)) {
-            setAzureDialogFeedback("リージョンは半角英数字とハイフンで入力してください（例: japaneast）。", "error");
+            setAzureDialogFeedback("リージョンは半角英数字とハイフンで入力してください（例: eastus）。", "error");
             return;
           }
           if (!key) {
